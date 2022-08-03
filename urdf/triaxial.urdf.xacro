@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="triaxial">
+    <xacro:include filename="$(find touchlab_description)/urdf/triaxial.xacro" />
+
+    <xacro:arg name="sensor_port" default="/dev/touchlab" />
+
+    <!-- Simulation parameters -->
+    <xacro:arg name="use_fake_hardware" default="false" />
+    <xacro:arg name="fake_sensor_commands" default="false" />
+    <xacro:arg name="sim_gazebo" default="false" />
+    <xacro:arg name="sim_ignition" default="false" />
+
+    <link name="world"/>
+
+    <xacro:touchlab_triaxial prefix="sensor1_" parent="world">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:touchlab_triaxial>
+
+    <xacro:touchlab_readout prefix="sensor1_" name="triaxial" sensor_port="$(arg sensor_port)"/>
+</robot>

@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <xacro:macro name="triaxial_contact_parameters" params="name">
+        <gazebo reference="${name}">
+            <dampingFactor>0.001</dampingFactor>
+            <mu1 value="1.0" />
+            <mu2 value="1.0" />
+            <kp value="1e5" />
+            <kd value="1e2" />
+            <maxVel value="1.0" />
+            <minDepth value="0.0" />
+        </gazebo>
+    </xacro:macro>
+
+    <xacro:macro name="touchlab_triaxial" params="prefix parent *origin">
+        <link name="${prefix}triaxial_base">
+            <inertial>
+                <origin xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331" rpy="0 0 0" />
+                <mass value="0.001" />
+                <inertia ixx="2.0E-06" ixy="0.0" ixz="0.0" iyy="2.0E-06" iyz="-1.0E-06" izz="1.0E-06" />
+            </inertial>
+        </link>
+        <xacro:triaxial_contact_parameters name="${prefix}triaxial_base"/>
+        <link name="${prefix}triaxial">
+            <inertial>
+                <origin xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331" rpy="0 0 0" />
+                <mass value="0.001" />
+                <inertia ixx="2.0E-06" ixy="0.0" ixz="0.0" iyy="2.0E-06" iyz="-1.0E-06" izz="1.0E-06" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="0.02 0.02 0.003"/>
+                </geometry>
+                <material name="">
+                    <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+                </material>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="0.02 0.02 0.003"/>
+                </geometry>
+            </collision>
+        </link>
+        <xacro:triaxial_contact_parameters name="${prefix}triaxial"/>
+        <joint name="${prefix}triaxial_attach_joint" type="fixed">
+            <parent link="${parent}"/>
+            <child link="${prefix}triaxial_base"/>
+            <xacro:insert_block name="origin"/>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <axis xyz="0 0 1"/>
+        </joint>
+        <joint name="${prefix}triaxial_joint" type="fixed">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <parent link="${prefix}triaxial_base" />
+            <child link="${prefix}triaxial" />
+            <axis xyz="0 0 1" />
+        </joint>
+        <gazebo reference="${prefix}triaxial_joint">
+            <disableFixedJointLumping>true</disableFixedJointLumping>
+            <sensor name="${prefix}triaxial_sensor" type="force_torque">
+                <force_torque>
+                <frame>parent</frame>
+                <measure_direction>child_to_parent</measure_direction>
+                </force_torque>
+            </sensor>
+        </gazebo>
+        <gazebo>
+            <plugin name="${prefix}triaxial_sensor" filename="libgazebo_ros_ft_sensor.so">
+                <updateRate>500.0</updateRate>
+                <topicName>${prefix}triaxial</topicName>
+                <jointName>${prefix}triaxial_joint</jointName>
+            </plugin>
+        </gazebo>
+    </xacro:macro>
+
+    <xacro:macro name="touchlab_readout" params="name prefix sensor_port use_gazebo:=^|false use_fake_hardware:=^|false fake_sensor_commands:=^|false">
+        <ros2_control name="${name}" type="sensor">
+            <hardware>
+                <xacro:if value="${use_fake_hardware}">
+                    <plugin>mock_components/GenericSystem</plugin>
+                    <param name="fake_sensor_commands">${fake_sensor_commands}</param>
+                    <param name="state_following_offset">0.0</param>
+                </xacro:if>
+                <xacro:unless value="${use_fake_hardware}">
+                    <plugin>touchlab_sensor_driver/TouchlabSensorHardwareInterface</plugin>
+                    <param name="sensor_port">${sensor_port}</param>
+                </xacro:unless>
+            </hardware>
+
+            <sensor name="${prefix}triaxial_sensor">
+                <state_interface name="force.x"/>
+                <state_interface name="force.y"/>
+                <state_interface name="force.z"/>
+                <state_interface name="torque.x"/>
+                <state_interface name="torque.y"/>
+                <state_interface name="torque.z"/>
+                <param name="frame_id">${prefix}triaxial</param>
+                <param name="fx_range">10</param>
+                <param name="fy_range">10</param>
+                <param name="fz_range">10</param>
+                <param name="tx_range">10</param>
+                <param name="ty_range">10</param>
+                <param name="tz_range">10</param>
+            </sensor>
+          </ros2_control>
+    </xacro:macro>
+</robot>
