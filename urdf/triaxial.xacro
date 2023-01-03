@@ -13,7 +13,7 @@
         </gazebo>
     </xacro:macro>
 
-    <xacro:macro name="touchlab_triaxial" params="prefix parent *origin">
+    <xacro:macro name="touchlab_triaxial" params="prefix parent *origin size=0.02">
         <link name="${prefix}triaxial_base">
             <inertial>
                 <origin xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331" rpy="0 0 0" />
@@ -31,7 +31,7 @@
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 0" />
                 <geometry>
-                    <box size="0.02 0.02 0.003"/>
+                    <box size="${size} ${size} 0.003"/>
                 </geometry>
                 <material name="">
                     <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
@@ -40,7 +40,7 @@
             <collision>
                 <origin xyz="0 0 0" rpy="0 0 0" />
                 <geometry>
-                    <box size="0.02 0.02 0.003"/>
+                    <box size="${size} ${size} 0.003"/>
                 </geometry>
             </collision>
         </link>
