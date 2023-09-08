@@ -17,4 +17,9 @@
     </xacro:touchlab_triaxial>
 
     <xacro:touchlab_readout prefix="sensor1_" name="triaxial" sensor_port="$(arg sensor_port)"/>
+    <xacro:touchlab_readout_raw name="triaxial" suffix="1"/>
+    <xacro:touchlab_readout_raw name="triaxial" suffix="2"/>
+    <xacro:touchlab_readout_raw name="triaxial" suffix="3"/>
+    <xacro:touchlab_readout_raw name="triaxial" suffix="4"/>
+
 </robot>
