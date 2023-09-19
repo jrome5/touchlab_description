@@ -90,30 +90,9 @@
                 </xacro:unless>
             </hardware>
 
-            <sensor name="${prefix}triaxial_sensor">
-                <state_interface name="force.x"/>
-                <state_interface name="force.y"/>
-                <state_interface name="force.z"/>
-                <state_interface name="torque.x"/>
-                <state_interface name="torque.y"/>
-                <state_interface name="torque.z"/>
-                <param name="frame_id">${prefix}triaxial</param>
-                <param name="fx_range">10</param>
-                <param name="fy_range">10</param>
-                <param name="fz_range">10</param>
-                <param name="tx_range">10</param>
-                <param name="ty_range">10</param>
-                <param name="tz_range">10</param>
-            </sensor>
+            <sensor name="${prefix}triaxial"/>
+            <sensor name="${prefix}taxels"/>
           </ros2_control>
-    </xacro:macro>
-
-    <xacro:macro touchlab_readout_raw params="name suffix">
-        <ros2_control name="${name}" type="sensor">
-            <sensor name="sensor_raw">
-                <state_interface name="raw${suffix}"/>
-            </sensor>
-        </ros2_control>
     </xacro:macro>
 
 </robot>
