@@ -13,10 +13,10 @@
 
     <link name="world"/>
 
-    <xacro:touchlab_triaxial prefix="sensor1_" parent="world">
+    <xacro:touchlab_triaxial prefix="sensor_" parent="world">
         <origin xyz="0 0 0" rpy="0 0 0"/>
     </xacro:touchlab_triaxial>
 
-    <xacro:touchlab_readout prefix="sensor1_" name="triaxial" sensor_port="$(arg sensor_port)" sensor_params="$(arg sensor_params)" taxel_num="$(arg taxel_num)"/>
+    <xacro:touchlab_readout prefix="sensor_" name="triaxial" sensor_port="$(arg sensor_port)" sensor_params="$(arg sensor_params)" taxel_num="$(arg taxel_num)"/>
 
 </robot>

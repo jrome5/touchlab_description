@@ -92,7 +92,7 @@
                 <param name="taxel_num">${taxel_num}</param>
             </hardware>
 
-            <sensor name="${prefix}triaxial"/>
+            <sensor name="${prefix}1_triaxial"/>
             <sensor name="${prefix}taxels"/>
           </ros2_control>
     </xacro:macro>
