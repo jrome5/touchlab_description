@@ -3,7 +3,7 @@
     <xacro:include filename="$(find touchlab_description)/urdf/fingertip.xacro" />
 
     <xacro:arg name="sensor_port" default="/dev/touchlab" />
-    <xacro:arg name="sensor_params" default="$(find touchlab_sensor_driver)/config/honda_sensor_param_hw.bin"/>
+    <xacro:arg name="sensor_params" default="$(find touchlab_sensor_driver)/config/fingertip_raw.bin"/>
     <xacro:arg name="taxel_num" default="42"/>
     <!-- Simulation parameters -->
     <xacro:arg name="use_fake_hardware" default="false" />
