@@ -3,7 +3,7 @@
     <xacro:include filename="$(find touchlab_description)/urdf/fingertip.xacro" />
 
     <xacro:arg name="sensor_port" default="/dev/touchlab" />
-    <xacro:arg name="sensor_params" default="$(find touchlab_sensor_driver)/config/fingertip_raw.bin"/>
+    <xacro:arg name="sensor_params" default="$(find touchlab_sensor_driver)/config/fingertip_param.bin"/>
     <xacro:arg name="taxel_num" default="42"/>
     <!-- Simulation parameters -->
     <xacro:arg name="use_fake_hardware" default="false" />
@@ -13,10 +13,10 @@
 
     <link name="world"/>
 
-    <xacro:touchlab_fingertip prefix="thumb_" parent="world" size="0.0001">
+    <xacro:touchlab_fingertip prefix="left_" parent="world" size="0.0001">
         <origin xyz="0 0 0" rpy="0 0 0"/>
     </xacro:touchlab_fingertip>
 
-    <xacro:touchlab_readout prefix="thumb_" name="fingertip" sensor_port="$(arg sensor_port)" sensor_params="$(arg sensor_params)" taxel_num="$(arg taxel_num)"/>
+    <xacro:touchlab_readout prefix="" name="fingertip" sensor_port="$(arg sensor_port)" sensor_params="$(arg sensor_params)" taxel_num="$(arg taxel_num)"/>
 
 </robot>
