@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="fingertip">
+    <xacro:include filename="$(find touchlab_description)/urdf/fingertip.xacro" />
+
+    <xacro:arg name="sensor_port" default="/dev/touchlab" />
+    <xacro:arg name="sensor_params" default="$(find touchlab_sensor_driver)/config/two_finger_param.bin"/>
+    <xacro:arg name="taxel_num" default="84"/>
+    <!-- Simulation parameters -->
+    <xacro:arg name="use_fake_hardware" default="false" />
+    <xacro:arg name="fake_sensor_commands" default="false" />
+    <xacro:arg name="sim_gazebo" default="false" />
+    <xacro:arg name="sim_ignition" default="false" />
+
+    <link name="world"/>
+
+    <xacro:touchlab_fingertip prefix="left_" parent="world" size="0.0001">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:touchlab_fingertip>
+
+    <xacro:touchlab_fingertip prefix="right_" parent="world" size="0.0001">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:touchlab_fingertip>
+
+    <xacro:touchlab_readout prefix="two_finger_" name="fingertip" sensor_port="$(arg sensor_port)" sensor_params="$(arg sensor_params)" taxel_num="$(arg taxel_num)"/>
+
+</robot>
