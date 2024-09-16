@@ -13,7 +13,7 @@
 
     <link name="world"/>
 
-    <xacro:touchlab_fingertip prefix="left_" parent="world" size="0.0001">
+    <xacro:touchlab_fingertip prefix="" parent="world" size="0.0001">
         <origin xyz="0 0 0" rpy="0 0 0"/>
     </xacro:touchlab_fingertip>
 
