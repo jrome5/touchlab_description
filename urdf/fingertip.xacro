@@ -273,10 +273,9 @@
                 <param name="sensor_params">${sensor_params}</param>
                 <param name="taxel_num">${taxel_num}</param>
             </hardware>
-
+            <!-- Define F/T type sensors below -->
             <sensor name="${prefix}A11_taxel"/>
             <sensor name="${prefix}A21_taxel"/>
-
             <sensor name="${prefix}B11_taxel"/>
             <sensor name="${prefix}B12_taxel"/>
             <sensor name="${prefix}B21_taxel"/>
@@ -289,7 +288,6 @@
             <sensor name="${prefix}B52_taxel"/>
             <sensor name="${prefix}B61_taxel"/>
             <sensor name="${prefix}B62_taxel"/>
-
             <sensor name="${prefix}C11_taxel"/>
             <sensor name="${prefix}C12_taxel"/>
             <sensor name="${prefix}C13_taxel"/>
@@ -319,7 +317,8 @@
             <sensor name="${prefix}C73_taxel"/>
             <sensor name="${prefix}C74_taxel"/>
 
-            <sensor name="${prefix}taxels"/>
+            <!-- Define sensor type of all -->
+            <sensor name="${prefix}all"/>
 
           </ros2_control>
     </xacro:macro>
