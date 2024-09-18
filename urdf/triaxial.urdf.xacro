@@ -6,12 +6,20 @@
     <xacro:arg name="sensor_port" default="/dev/touchlab" />
     <xacro:arg name="sensor_params" default="$(find touchlab_sensor_driver)/config/param.bin"/>
     <xacro:arg name="taxel_num" default="4"/>
+    <xacro:arg name="use_mock_hardware" default="false"/>
 
     <link name="world"/>
     <xacro:touchlab_triaxial prefix="sensor_" parent="world">
         <origin xyz="0 0 0" rpy="0 0 0"/>
     </xacro:touchlab_triaxial>
 
-    <xacro:triaxial_ros2_control prefix="sensor_" name="triaxial" sensor_port="$(arg sensor_port)" sensor_params="$(arg sensor_params)" taxel_num="$(arg taxel_num)"/>
+    <xacro:triaxial_ros2_control
+    prefix="sensor_"
+    name="triaxial"
+    sensor_port="$(arg sensor_port)"
+    sensor_params="$(arg sensor_params)"
+    taxel_num="$(arg taxel_num)"
+    use_mock_hardware="$(arg use_mock_hardware)"
+    />
 
 </robot>
