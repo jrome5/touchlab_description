@@ -75,26 +75,4 @@
             </plugin>
         </gazebo>
     </xacro:macro>
-
-    <xacro:macro name="touchlab_readout" params="name prefix sensor_port sensor_params taxel_num use_gazebo:=^|false use_fake_hardware:=^|false fake_sensor_commands:=^|false">
-        <ros2_control name="${name}" type="sensor">
-            <hardware>
-                <xacro:if value="${use_fake_hardware}">
-                    <plugin>mock_components/GenericSystem</plugin>
-                    <param name="fake_sensor_commands">${fake_sensor_commands}</param>
-                    <param name="state_following_offset">0.0</param>
-                </xacro:if>
-                <xacro:unless value="${use_fake_hardware}">
-                    <plugin>touchlab_sensor_driver/TouchlabSensorHardwareInterface</plugin>
-                    <param name="sensor_port">${sensor_port}</param>
-                </xacro:unless>
-                <param name="sensor_params">${sensor_params}</param>
-                <param name="taxel_num">${taxel_num}</param>
-            </hardware>
-
-            <sensor name="${prefix}1_triaxial"/>
-            <sensor name="${prefix}taxels"/>
-          </ros2_control>
-    </xacro:macro>
-
 </robot>

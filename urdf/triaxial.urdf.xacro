@@ -1,22 +1,25 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://wiki.ros.org/xacro" name="triaxial">
     <xacro:include filename="$(find touchlab_description)/urdf/triaxial.xacro" />
+    <xacro:include filename="$(find touchlab_description)/ros2_control/triaxial.ros2_control.xacro" />
 
     <xacro:arg name="sensor_port" default="/dev/touchlab" />
     <xacro:arg name="sensor_params" default="$(find touchlab_sensor_driver)/config/param.bin"/>
-    <xacro:arg name="taxel_num" default="2"/>
-    <!-- Simulation parameters -->
-    <xacro:arg name="use_fake_hardware" default="false" />
-    <xacro:arg name="fake_sensor_commands" default="false" />
-    <xacro:arg name="sim_gazebo" default="false" />
-    <xacro:arg name="sim_ignition" default="false" />
+    <xacro:arg name="taxel_num" default="4"/>
+    <xacro:arg name="use_mock_hardware" default="false"/>
 
     <link name="world"/>
-
     <xacro:touchlab_triaxial prefix="sensor_" parent="world">
         <origin xyz="0 0 0" rpy="0 0 0"/>
     </xacro:touchlab_triaxial>
 
-    <xacro:touchlab_readout prefix="sensor_" name="triaxial" sensor_port="$(arg sensor_port)" sensor_params="$(arg sensor_params)" taxel_num="$(arg taxel_num)"/>
+    <xacro:triaxial_ros2_control
+    prefix="sensor_"
+    name="triaxial"
+    sensor_port="$(arg sensor_port)"
+    sensor_params="$(arg sensor_params)"
+    taxel_num="$(arg taxel_num)"
+    use_mock_hardware="$(arg use_mock_hardware)"
+    />
 
 </robot>
