@@ -13,7 +13,7 @@
         <origin xyz="0 0 0" rpy="0 0 0"/>
     </xacro:touchlab_fingertip_v5>
 
-    <xacro:fingertip_ros2_control
+    <xacro:fingertip_v5_ros2_control
         prefix=""
         name="fingertip"
         sensor_port="$(arg sensor_port)"
