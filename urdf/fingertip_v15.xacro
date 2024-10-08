@@ -69,10 +69,13 @@
                 <inertia ixx="2.0E-06" ixy="0.0" ixz="0.0" iyy="2.0E-06" iyz="-1.0E-06" izz="1.0E-06" />
             </inertial>
             <visual>
-                <origin xyz="0 0 0" rpy="0 0 0" />
+                <origin xyz="-0.006 0 -0.04" rpy="1.57 0 1.57" />
                 <geometry>
                     <mesh filename="package://touchlab_description/meshes/fingertip/Honda_v15.stl"/>
                 </geometry>
+                <material name="">
+                    <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 0.5" />
+                </material>
             </visual>
         </link>
         <xacro:fingertip_contact_parameters name="${prefix}fingertip_base"/>
@@ -145,7 +148,7 @@
         </xacro:touchlab_fingertip_taxel>
 
         <xacro:touchlab_fingertip_taxel prefix="${prefix}" id="C11" parent="${prefix}fingertip_base" size="${size}">
-            <origin xyz="0.0033623 0.0075284 -0.0030574" rpy="1.6743367 -1.5707963 0.0"/>
+            <origin xyz="-0.0005408 -0.0098131 -0.0272839" rpy="1.6743367 -1.5707963 0.0"/>
         </xacro:touchlab_fingertip_taxel>
 
         <xacro:touchlab_fingertip_taxel prefix="${prefix}" id="C12" parent="${prefix}fingertip_base" size="${size}">
@@ -217,7 +220,7 @@
         </xacro:touchlab_fingertip_taxel>
 
         <xacro:touchlab_fingertip_taxel prefix="${prefix}" id="C53" parent="${prefix}fingertip_base" size="${size}">
-            <origin xyz="0.0063529 0.004352 -0.0176226" rpy="2.9377635 -1.5707963 0.0"/>
+            <origin xyz="0.0063529 0.004352 -0.0176226" rpy="-2.9377635 -1.5707963 0.0"/>
         </xacro:touchlab_fingertip_taxel>
 
         <xacro:touchlab_fingertip_taxel prefix="${prefix}" id="C54" parent="${prefix}fingertip_base" size="${size}">
