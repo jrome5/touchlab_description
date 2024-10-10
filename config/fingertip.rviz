@@ -6,6 +6,7 @@ Panels:
       Expanded:
         - /Global Options1
         - /Status1
+        - /RobotModel1
         - /TF1
       Splitter Ratio: 0.5
     Tree Height: 789
@@ -58,14 +59,103 @@ Visualization Manager:
         Durability Policy: Volatile
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: ""
+        Value: /robot_description
       Enabled: true
       Links:
+        A1_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        A2_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        A3_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         All Links Enabled: true
+        B1_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        B2_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        B3_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        C1_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        C2_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        C3_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        C4_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        D1_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        D2_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        D3_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        E1_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        E2_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        E3_taxel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         Expand Joint Details: false
         Expand Link Details: false
         Expand Tree: false
-        Link Tree Style: ""
+        Link Tree Style: Links in Alphabetic Order
+        fingertip_base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        world:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
       Mass Properties:
         Inertia: false
         Mass: false
@@ -78,90 +168,38 @@ Visualization Manager:
       Enabled: true
       Frame Timeout: 15
       Frames:
-        A11_taxel:
+        A1_taxel:
           Value: true
-        A21_taxel:
+        A2_taxel:
+          Value: true
+        A3_taxel:
           Value: true
         All Enabled: true
-        B11_taxel:
+        B1_taxel:
           Value: true
-        B12_taxel:
+        B2_taxel:
           Value: true
-        B21_taxel:
+        B3_taxel:
           Value: true
-        B22_taxel:
+        C1_taxel:
           Value: true
-        B31_taxel:
+        C2_taxel:
           Value: true
-        B32_taxel:
+        C3_taxel:
           Value: true
-        B41_taxel:
+        C4_taxel:
           Value: true
-        B42_taxel:
+        D1_taxel:
           Value: true
-        B51_taxel:
+        D2_taxel:
           Value: true
-        B52_taxel:
+        D3_taxel:
           Value: true
-        B61_taxel:
+        E1_taxel:
           Value: true
-        B62_taxel:
+        E2_taxel:
           Value: true
-        C11_taxel:
-          Value: true
-        C12_taxel:
-          Value: true
-        C13_taxel:
-          Value: true
-        C14_taxel:
-          Value: true
-        C21_taxel:
-          Value: true
-        C22_taxel:
-          Value: true
-        C23_taxel:
-          Value: true
-        C24_taxel:
-          Value: true
-        C31_taxel:
-          Value: true
-        C32_taxel:
-          Value: true
-        C33_taxel:
-          Value: true
-        C34_taxel:
-          Value: true
-        C41_taxel:
-          Value: true
-        C42_taxel:
-          Value: true
-        C43_taxel:
-          Value: true
-        C44_taxel:
-          Value: true
-        C51_taxel:
-          Value: true
-        C52_taxel:
-          Value: true
-        C53_taxel:
-          Value: true
-        C54_taxel:
-          Value: true
-        C61_taxel:
-          Value: true
-        C62_taxel:
-          Value: true
-        C63_taxel:
-          Value: true
-        C64_taxel:
-          Value: true
-        C71_taxel:
-          Value: true
-        C72_taxel:
-          Value: true
-        C73_taxel:
-          Value: true
-        C74_taxel:
+        E3_taxel:
           Value: true
         fingertip_base:
           Value: true
@@ -175,89 +213,37 @@ Visualization Manager:
       Tree:
         world:
           fingertip_base:
-            A11_taxel:
+            A1_taxel:
               {}
-            A21_taxel:
+            A2_taxel:
               {}
-            B11_taxel:
+            A3_taxel:
               {}
-            B12_taxel:
+            B1_taxel:
               {}
-            B21_taxel:
+            B2_taxel:
               {}
-            B22_taxel:
+            B3_taxel:
               {}
-            B31_taxel:
+            C1_taxel:
               {}
-            B32_taxel:
+            C2_taxel:
               {}
-            B41_taxel:
+            C3_taxel:
               {}
-            B42_taxel:
+            C4_taxel:
               {}
-            B51_taxel:
+            D1_taxel:
               {}
-            B52_taxel:
+            D2_taxel:
               {}
-            B61_taxel:
+            D3_taxel:
               {}
-            B62_taxel:
+            E1_taxel:
               {}
-            C11_taxel:
+            E2_taxel:
               {}
-            C12_taxel:
-              {}
-            C13_taxel:
-              {}
-            C14_taxel:
-              {}
-            C21_taxel:
-              {}
-            C22_taxel:
-              {}
-            C23_taxel:
-              {}
-            C24_taxel:
-              {}
-            C31_taxel:
-              {}
-            C32_taxel:
-              {}
-            C33_taxel:
-              {}
-            C34_taxel:
-              {}
-            C41_taxel:
-              {}
-            C42_taxel:
-              {}
-            C43_taxel:
-              {}
-            C44_taxel:
-              {}
-            C51_taxel:
-              {}
-            C52_taxel:
-              {}
-            C53_taxel:
-              {}
-            C54_taxel:
-              {}
-            C61_taxel:
-              {}
-            C62_taxel:
-              {}
-            C63_taxel:
-              {}
-            C64_taxel:
-              {}
-            C71_taxel:
-              {}
-            C72_taxel:
-              {}
-            C73_taxel:
-              {}
-            C74_taxel:
+            E3_taxel:
               {}
       Update Interval: 0
       Value: true
