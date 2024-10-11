@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="ft_sensor_list" params="prefix">
+    <sensor name="${prefix}A1_taxel"/>
+    <sensor name="${prefix}A2_taxel"/>
+    <sensor name="${prefix}A3_taxel"/>
+    <sensor name="${prefix}B1_taxel"/>
+    <sensor name="${prefix}B2_taxel"/>
+    <sensor name="${prefix}B3_taxel"/>
+    <sensor name="${prefix}C1_taxel"/>
+    <sensor name="${prefix}C2_taxel"/>
+    <sensor name="${prefix}C3_taxel"/>
+    <sensor name="${prefix}C4_taxel"/>
+    <sensor name="${prefix}D1_taxel"/>
+    <sensor name="${prefix}D2_taxel"/>
+    <sensor name="${prefix}D3_taxel"/>
+    <sensor name="${prefix}E1_taxel"/>
+    <sensor name="${prefix}E2_taxel"/>
+    <sensor name="${prefix}E3_taxel"/>
+  </xacro:macro>
+
+  <xacro:macro name="fingertip_v5_ros2_control" params="name prefix sensor_port sensor_params taxel_num use_mock_hardware:=^|false fake_sensor_commands:=^|false">
+      <ros2_control name="${name}" type="sensor">
+          <hardware>
+              <xacro:if value="${use_mock_hardware}">
+                  <plugin>mock_components/GenericSystem</plugin>
+                  <param name="fake_sensor_commands">${fake_sensor_commands}</param>
+                  <param name="state_following_offset">0.0</param>
+              </xacro:if>
+              <xacro:unless value="${use_mock_hardware}">
+                  <plugin>touchlab_sensor_driver/TouchlabSensorHardwareInterface</plugin>
+                  <param name="sensor_port">${sensor_port}</param>
+              </xacro:unless>
+              <param name="sensor_params">${sensor_params}</param>
+              <param name="taxel_num">${taxel_num}</param>
+          </hardware>
+
+          <!-- Define ft sensors-->
+          <xacro:ft_sensor_list prefix=""/>
+          <!-- Define a sensor type for all sensors -->
+          <sensor name="${prefix}all"/>
+
+        </ros2_control>
+  </xacro:macro>
+
+</robot>

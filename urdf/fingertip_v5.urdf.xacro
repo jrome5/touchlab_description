@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="fingertip">
+    <xacro:include filename="$(find touchlab_description)/urdf/fingertip_v5.xacro" />
+    <xacro:include filename="$(find touchlab_description)/ros2_control/fingertip_v5.ros2_control.xacro"/>
+
+    <xacro:arg name="sensor_port" default="/dev/touchlab" />
+    <xacro:arg name="sensor_params" default="$(find touchlab_sensor_driver)/config/fingertip_param.bin"/>
+    <xacro:arg name="taxel_num" default="16"/>
+    <xacro:arg name="use_mock_hardware" default="false"/>
+
+    <link name="world"/>
+    <xacro:touchlab_fingertip_v5 prefix="" parent="world" size="0.002">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:touchlab_fingertip_v5>
+
+    <xacro:fingertip_v5_ros2_control
+        prefix=""
+        name="fingertip"
+        sensor_port="$(arg sensor_port)"
+        sensor_params="$(arg sensor_params)"
+        taxel_num="$(arg taxel_num)"
+        use_mock_hardware="$(arg use_mock_hardware)"
+        />
+
+</robot>
