@@ -1,0 +1,175 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <xacro:macro name="touchlab_tacto_params" params="name">
+        <gazebo reference="${name}">
+            <dampingFactor>0.001</dampingFactor>
+            <mu1 value="1.0" />
+            <mu2 value="1.0" />
+            <kp value="1e5" />
+            <kd value="1e2" />
+            <maxVel value="1.0" />
+            <minDepth value="0.0" />
+        </gazebo>
+    </xacro:macro>
+
+
+    <xacro:macro name="touchlab_tacto_fingertip_taxel" params="prefix id parent *origin size=0.01">
+        <link name="${prefix}${id}_taxel">
+            <inertial>
+                <origin xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331" rpy="0 0 0" />
+                <mass value="0.001" />
+                <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <cylinder radius="${size}" length="0.0001"/>
+                </geometry>
+                <material name="">
+                    <color rgba="0 0 0 0.2" />
+                </material>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <cylinder radius="${size}" length="0.0001"/>
+                </geometry>
+            </collision>
+        </link>
+        <xacro:touchlab_tacto_params name="${prefix}${id}_taxel"/>
+        <joint name="${prefix}${id}_joint" type="fixed">
+            <xacro:insert_block name="origin"/>
+            <parent link="${prefix}fingertip_base" />
+            <child link="${prefix}${id}_taxel" />
+            <axis xyz="0 0 1" />
+        </joint>
+        <gazebo reference="${prefix}${id}_joint">
+            <disableFixedJointLumping>true</disableFixedJointLumping>
+            <sensor name="${prefix}fingertip_sensor" type="force_torque">
+                <force_torque>
+                <frame>parent</frame>
+                <measure_direction>child_to_parent</measure_direction>
+                </force_torque>
+            </sensor>
+        </gazebo>
+        <gazebo>
+            <plugin name="${prefix}fingertip_sensor" filename="libgazebo_ros_ft_sensor.so">
+                <updateRate>500.0</updateRate>
+                <topicName>${prefix}${id}_taxel</topicName>
+                <jointName>${prefix}${id}_joint</jointName>
+            </plugin>
+        </gazebo>
+    </xacro:macro>
+
+    <xacro:macro name="tacto" params="prefix parent *origin size=0.01 flipz=false">
+        <link name="${prefix}fingertip_base">
+            <inertial>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <mass value="0.001" />
+                <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001" />
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="package://touchlab_description/meshes/fingertip/tacto-fingertip.stl" scale="0.1 0.1 0.1"/>
+                </geometry>
+                <material name="">
+                    <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 0.5" />
+                </material>
+            </visual>
+        </link>
+
+        <xacro:touchlab_tacto_params name="${prefix}fingertip_base"/>
+        <joint name="${prefix}fingertip_attach_joint" type="fixed">
+            <parent link="${parent}"/>
+            <child link="${prefix}fingertip_base"/>
+            <xacro:insert_block name="origin"/>
+            <axis xyz="0 0 1"/>
+        </joint>
+
+        <xacro:property name="flipz_val" value="1.0"/>
+        <xacro:if value="${flipz}">
+            <xacro:property name="flipz_val" value="0.0"/>
+        </xacro:if>
+
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="A1" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0011608851 -0.0061508317 -0.0084921312" rpy="-1.5707947016 0.0088510420 -2.9670593739"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="A2" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0007981093 -0.0062147961 -0.0133814955" rpy="-1.5707944632 -0.0219090749 -2.9670567513"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="A3" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0006683140 -0.0062376823 -0.0182712765" rpy="-1.5707956553 -0.0232564863 -2.9670596123"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="A4" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0011796279 -0.0061475244 -0.0231529350" rpy="-1.5707956553 0.0040695160 -2.9670631886"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="B1" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0030313005 -0.0021455500 -0.0052835670" rpy="-0.7084832191 -0.2361418456 -1.8373262882"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="B2" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0049714074 -0.0021455503 -0.0102755651" rpy="-1.7351132631 -0.2226086706 -1.5342060328"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="B3" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0044184818 -0.0021450758 -0.0152134438" rpy="-1.6342338324 -0.1426396370 -1.5617685318"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="B4" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0043302779 -0.0021450799 -0.0195716400" rpy="-1.5483287573 -0.1086315066 -1.5732383728"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="B5" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0046861806 -0.0021455505 -0.0245495586" rpy="-1.4505720139 -0.0852222294 -1.5810788870"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="B6" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0006042771 -0.0000254460 -0.0281107140" rpy="-3.0980091095 -0.0017821483 -1.5299549103"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="C1" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0030313005 0.0021544497 -0.0052835670" rpy="-0.7082353830 0.2370196283 -1.3032133579"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="C2" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0049714065 0.0021544499 -0.0102755661" rpy="-1.7351472378 0.2235007584 -1.6075388193"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="C3" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0044184828 0.0021539745 -0.0152134399" rpy="-1.6342409849 0.1432233155 -1.5798622370"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="C4" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0043302774 0.0021539781 -0.0195716419" rpy="-1.5483276844 0.1090781018 -1.5683418512"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="C5" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0046861801 0.0021544495 -0.0245495644" rpy="-1.4505667686 0.0855741352 -1.5604714155"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="D1" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0011608851 0.0061597295 -0.0084921312" rpy="-1.5707963705 -0.0086683473 -0.1745342612"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="D2" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0007981093 0.0062236953 -0.0133814993" rpy="-1.5707967281 0.0220232755 -0.1745334119"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="D3" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0006683140 0.0062465816 -0.0182712688" rpy="-1.5707980394 0.0233416464 -0.1745349169"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+        <xacro:touchlab_tacto_fingertip_taxel prefix="${prefix}" id="D4" parent="${prefix}fingertip_base" size="${size}">
+            <origin xyz="0.0011796279 0.0061564250 -0.0231529312" rpy="-1.5707960129 -0.0040012631 -0.1745349914"/>
+        </xacro:touchlab_tacto_fingertip_taxel>
+
+    </xacro:macro>
+
+</robot>
